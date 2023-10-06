@@ -1,0 +1,33 @@
+@startuml
+
+class MainActivity {
+  - isWifiConnected: Boolean
+  - isMobileConnected: Boolean
+  + onCreate(savedInstanceState: Bundle)
+  + checkNetworkStatus(connectivityManager: ConnectivityManager)
+  + isNetworkConnected(connectivityManager: ConnectivityManager, networkType: Int): Boolean
+}
+
+class ConnectivityManager {
+  // Define ConnectivityManager class attributes/methods here if needed
+}
+
+class Network {
+  // Define Network class attributes/methods here if needed
+}
+
+class NetworkCapabilities {
+  // Define NetworkCapabilities class attributes/methods here if needed
+}
+
+MainActivity --|> ComponentActivity
+MainActivity --|> Context
+MainActivity --|> Bundle
+MainActivity --|> Surface
+MainActivity --|> Greeting
+MainActivity *-- ConnectivityManager
+ConnectivityManager *-- Network
+ConnectivityManager *-- NetworkCapabilities
+
+@enduml
+
